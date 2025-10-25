@@ -1,0 +1,140 @@
+ :root {
+     --font-sans: "PT Sans Caption", sans-serif;
+     --font-Righteous: "Righteous", sans-serif;
+     --font-Pacifico: "Pacifico", cursive;
+     --primary-color: rgb(53, 46, 40);
+     --bg-primary-color: #fec260;
+     --black-color: #212529;
+     --white-color: #ffffff;
+     --btn-color: #d1512d;
+     --bg-section: rgb(250, 243, 231);
+ }
+
+ *::selection {
+     background-color: var(--btn-color)
+ }
+
+ section h1 {
+     width: fit-content;
+ }
+
+ section h1::before {
+     content: '';
+     position: absolute;
+     left: 0;
+     bottom: 10px;
+     height: 20%;
+     width: 100%;
+     z-index: -1;
+     background-color: var(--bg-primary-color);
+     transition: height ease 0.4s;
+     cursor: pointer;
+ }
+
+ section h1:hover::before {
+     height: 50%;
+ }
+
+ section h1::selection {
+     background-color: var(--bg-primary-color);
+     color: rgb(62, 133, 62);
+ }
+
+ section h2 {
+     background-image: linear-gradient(to right, #3ca55c, #b5ac49);
+     -webkit-background-clip: text;
+     -webkit-text-fill-color: transparent;
+     width: fit-content;
+     margin-right: auto;
+ }
+
+ section h2::selection {
+     background-color: var(--bg-primary-color);
+     color: var(--black-color);
+ }
+
+ section .animated-bookmark img {
+     width: 50px;
+     margin-left: auto;
+ }
+
+ form {
+     border-radius: 12px;
+     border: 2px solid transparent;
+     padding: 24px;
+     background:
+         linear-gradient(#ffffff, #ffffff) padding-box,
+         linear-gradient(70deg, #e76f51, #2a9d8f) border-box;
+     background-clip: padding-box, border-box;
+     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+ }
+
+ form label::selection {
+     color: var(--white-color);
+ }
+
+ .form-control {
+     border-color: #3ca55c;
+ }
+
+ .form-control:focus {
+     box-shadow: 0 0 0.25rem #f3752be5;
+     border-color: var(--bg-primary-color);
+     outline: none;
+ }
+
+ .btn-save {
+     background-color: var(--btn-color);
+     font-family: "PT Sans Caption", sans-serif;
+ }
+
+ .btn-save:hover {
+     background-color: #e74011;
+ }
+
+ .bookmark-table {
+     background: linear-gradient(70deg, #e0856e, #9be6b1) border-box;
+ }
+
+ .bookmark-table th {
+     color: rgb(14, 13, 13);
+     font-size: 20px;
+     padding-block: 10px;
+     cursor: pointer;
+     border-bottom: 1px solid #568564;
+ }
+
+ .bookmark-table tr>td {
+     padding-block: 20px;
+     font-weight: 700;
+     font-size: 18px;
+     border-bottom: 1px solid #568564;
+ }
+
+ .bookmark-img {
+     width: 50px;
+     left: -14px;
+     bottom: 91%;
+     transition: transform ease 0.4s;
+     cursor: pointer;
+ }
+
+ .bookmark-img:hover {
+     transform: scale(1.1);
+ }
+
+ .delete-icon {
+     width: 25px;
+     padding-left: 5px;
+ }
+
+ .visit-icon {
+     width: 30px;
+     padding-left: 5px;
+ }
+
+ .error {
+    color: red;
+    margin-top: 0;
+    padding-top: 0;
+ }

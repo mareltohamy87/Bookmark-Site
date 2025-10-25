@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- meta charset -->
+    <meta charset="UTF-8">
+    <!-- meta viewport -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- website icon favicon -->
+    <link rel="icon" href="./imgs/bookmark.png" />
+    <!-- google fonts [PT Sans Caption ] -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Exo:ital,wght@0,100..900;1,100..900&family=PT+Sans+Caption:wght@400;700&display=swap"
+        rel="stylesheet">
+    <!-- google fonts [Righteous] -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet">
+    <!-- google fonts [Pacifico] -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <!-- font awesome -->
+    <link rel="stylesheet" href="./css/all.min.css" />
+    <!-- Animated Css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <!-- grid system -->
+    <link rel="stylesheet" href="./css/grid.css">
+    <!-- utilities css -->
+    <link rel="stylesheet" href="./css/utilities.css">
+    <!-- bootstrap -->
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+    <!-- Main Stylesheet css -->
+    <link rel="stylesheet" href="./css/style.css" />
+    <!-- media query -->
+    <link rel="stylesheet" href="./css/media.css" />
+    <title>Bookmark</title>
+</head>
+
+<body>
+
+    <main>
+        <section class="py-5 bg-section">
+            <div class="container">
+                <h1 class="font-Pacifico primary-color fs-50 fw-500 py-2 mb-2 mx-auto z-0 position-relative">
+                    Bookmarker
+                </h1>
+
+                <div class="animated-bookmark py-3 d-flex justify-content-center gap-2 align-items-center">
+                    <img class="text-center" src="./imgs/animated-bookmarkgif.gif" alt="bookmark icon animated">
+                    <h2 class="font-Righteous fs-500 fs-25 mb-2 animate__animated animate__lightSpeedInRight">
+                        Bookmark your favorite sites
+                    </h2>
+                </div>
+                <!-- website form  -->
+                <form action="" class="position-relative my-5 p-5 bg-white">
+                    <label for="siteName " class="font-sans fs-16 fw-600 black-color pb-2">
+                        <span><i class="fa-solid fa-book-bookmark"></i></span>
+                        Site Name
+                    </label>
+                    <input type="text" id="siteName" class="form-control mb-4" placeholder="Bookmark Name" />
+
+                    <label for="siteUrl" class="font-sans fs-16 fw-600 black-color pb-2">
+                        <span><i class="fa-solid fa-link pe-2"></i></span>
+                        Site URL
+                    </label>
+                    <input type="text" id="siteUrl" class="form-control mb-2" placeholder="Website URL"
+                        oninput="validateUrl()" />
+                    <p class="error invisible">*Please Enter a valid URL </p>
+                    <div class="button text-center">
+                        <!-- event attribute -->
+                        <button type="button" class="btn btn-save text-white px-5 font-sans" onclick="addBookmark()">
+                            Bookmark Site
+                        </button>
+                    </div>
+
+                    <!-- website table -->
+                    <table class="bookmark-table mt-5 text-center w-100 rounded-2">
+                        <thead>
+                            <tr>
+                                <th class="text-capitalize">index</th>
+                                <th class="text-capitalize">Website Name</th>
+                                <th class="text-capitalize">Visit</th>
+                                <th class="text-capitalize">Delete</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableContent">
+                            <tr>
+                                <td id="td">1</td>
+                                <td>Youtube</td>
+                                <td>
+                                    <button class="visit-btn btn btn-success px-4" type="button"
+                                        target="blank">Visit</button>
+                                    <img src="./imgs/icon-visitpng.png" class="visit-icon" alt="">
+                                </td>
+                                <td>
+                                    <button class="delete-btn btn btn-danger" type="button"
+                                        target="blank">Delete</button>
+                                    <img src="./imgs/delete-icon.png" class="delete-icon" alt="">
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <img class="bookmark-img position-absolute" src="./imgs/bookwebsitepng.png" alt="">
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- sweat alert js -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- js main -->
+    <script src="./js/index.js"></script>
+
+    <!-- Js bootstrap -->
+    <script src="./js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
