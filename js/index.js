@@ -55,6 +55,7 @@ function addBookmark() {
   displayBookmark(bookmarkList.length - 1);
 
   // alert for adding website
+
   Swal.fire({
     position: "top-end",
     icon: "success",
@@ -112,7 +113,7 @@ function deleteBookmark(index) {
   tableContentInput.innerHTML = "";
   displayAllBoomark();
 
-  // alert for deleting website
+  // alert for deleting website bookmark
   Swal.fire({
     title: "Are you sure you want delete this website?",
     text: "You won't be able to revert this!",
