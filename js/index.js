@@ -1,60 +1,62 @@
-// ^<<<<<<<<< HTML Elements >>>>>>>>>>
-
+// ===================== Elements =====================
 var siteNameInput = document.getElementById("siteName");
 var siteUrlInput = document.getElementById("siteUrl");
 var tableContentInput = document.getElementById("tableContent");
-var tdIndex = document.getElementById("td");
-var button = document.getElementById("visitBtn");
-// console.log(button);
-// console.log(siteNameInput);
-// console.log(siteUrlInput);
 
-// *******************************************************************************************************************************************************
-
-// ^<<<<<<<<<<<< App Variables >>>>>>>>>
-
-// Load bookList from localStorage on page load method(1)
-if (localStorage.getItem("bookmarkList") !== null) {
-  var bookmarkList = JSON.parse(localStorage.getItem("bookmarkList"));
-} else {
-  var bookmarkList = [];
-}
-// call displaybookmark(i) for each existing product so they are rendered on the page.
-for (var i = 0; i <= bookmarkList.length - 1; i++) {
-  displayBookmark(i);
-}
-
-// or // Load bookList from localStorage on page load method(2)
+// ===================== Data =====================
 var bookmarkList = JSON.parse(localStorage.getItem("bookmarkList")) || [];
 
-// invoke function displayAllBookmark()
-displayAllBoomark();
-
-var tdIndex = bookmarkList.length + 1;
-
-// validation of url
+// ===================== Regex =====================
 var urlregex =
   /^https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()!@:%_\+.~#?&\/\/=]*)$/;
 
-// *************************************************************************************************************************************************
+// first render
+renderBookmarks();
 
-// ^<<<<<<<<<<<< Functions >>>>>>>>>
+// ===================== Functions =====================
 
-//* FUNCTION (Add Bookmark)
+// Add Bookmark
 function addBookmark() {
-  var bookmark = {
-    name: document.getElementById("siteName").value,
-    url: siteUrlInput.value,
-  };
-  //   console.log(bookmark);
-  // push bookmark object in bookmarkList array
+  var name = siteNameInput.value.trim();
+  var url = siteUrlInput.value.trim();
+
+  // auto add https if missing
+  if (url && !/^https?:\/\//i.test(url)) {
+    url = "https://" + url;
+  }
+
+  // validation
+  if (!name || !urlregex.test(url)) {
+    Swal.fire({
+      icon: "error",
+      title: "Invalid input",
+      text: "Please enter a valid name and URL.",
+    });
+    return;
+  }
+
+  // prevent duplicates by URL
+  var isExist = bookmarkList.some(function (b) {
+    return b.url.toLowerCase() === url.toLowerCase();
+  });
+
+  if (isExist) {
+    Swal.fire({
+      icon: "info",
+      title: "Already added",
+      text: "This website is already in your bookmarks.",
+    });
+    return;
+  }
+
+  // add
+  var bookmark = { name: name, url: url };
   bookmarkList.push(bookmark);
-  //   storage bookmarks in localstorage as strings (key,value)
   localStorage.setItem("bookmarkList", JSON.stringify(bookmarkList));
 
-  displayBookmark(bookmarkList.length - 1);
-
-  // alert for adding website
+  // render + reset
+  renderBookmarks();
+  clearForm();
 
   Swal.fire({
     position: "top-end",
@@ -63,80 +65,103 @@ function addBookmark() {
     showConfirmButton: false,
     timer: 1500,
   });
-
-  //   invoke function visit
-  visitSite(url);
 }
-//    ****************************************************************
 
-//* Function visit site
+// Render All Bookmarks
+function renderBookmarks() {
+  if (bookmarkList.length === 0) {
+    tableContentInput.innerHTML = `
+      <tr>
+        <td colspan="4" class="py-3 text-muted">
+          No bookmarks yet. Add your first one 👆
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
+  var cartona = "";
+
+  for (var i = 0; i < bookmarkList.length; i++) {
+    cartona += `
+      <tr>
+        <td>${i + 1}</td>
+        <td>${bookmarkList[i].name}</td>
+        <td>
+          <button type="button" class="visit-btn btn btn-success px-4" onclick="visitSite(${i})">
+            Visit
+          </button>
+          <img src="./imgs/icon-visitpng.png" class="visit-icon" alt="">
+        </td>
+        <td>
+          <button type="button" class="delete-btn btn btn-danger" onclick="confirmDelete(${i})">
+            Delete
+          </button>
+          <img src="./imgs/delete-icon.png" class="delete-icon" alt="">
+        </td>
+      </tr>
+    `;
+  }
+
+  tableContentInput.innerHTML = cartona;
+}
+
+// Visit Site
 function visitSite(index) {
   var url = bookmarkList[index].url;
   window.open(url, "_blank");
 }
-//    ****************************************************************
 
-//^ FUNCTION (Display Bookmark site)
-function displayBookmark(index) {
-  var bookmarkMarkup = ` 
-         <tr>
-                                <td>${tdIndex}</td>
-                                <td>${bookmarkList[index].name}</td>
-                                <td>
-                                    <button type="button" class="visit-btn btn btn-success px-4" onclick="visitSite(${index})" >Visit</button>
-                                    <img src="./imgs/icon-visitpng.png" class="visit-icon" alt="">
-                                </td>
-                                <td>
-                                    <button type="button" class="delete-btn btn btn-danger" target="blank" onclick="deleteBookmark(${index})">Delete</button>
-                                    <img src="./imgs/delete-icon.png" class="delete-icon" alt="">
-                                </td>
-                            </tr>
-    
-    `;
-  tableContentInput.innerHTML += bookmarkMarkup;
-  tdIndex = bookmarkList.length + 1;
-}
-//   *******************************************************************
-//^ FUNCTION (display all Bookmarks)
-function displayAllBoomark() {
-  // call displayBokmark(i) for each existing bookmark so they are rendered on the page.
-  for (var i = 0; i <= bookmarkList.length - 1; i++) {
-    displayBookmark(i);
-  }
-}
-//  *********************************************************************
-
-//^ FUNCTION (Delete Bookmark site)
-function deleteBookmark(index) {
-  bookmarkList.splice(index, 1);
-  localStorage.setItem("bookmarkList", JSON.stringify(bookmarkList));
-  tableContentInput.innerHTML = "";
-  displayAllBoomark();
-
-  // alert for deleting website bookmark
+// Confirm Delete (SweetAlert)
+function confirmDelete(index) {
   Swal.fire({
-    title: "Are you sure you want delete this website?",
+    title: "Are you sure?",
     text: "You won't be able to revert this!",
     icon: "warning",
     showCancelButton: true,
     confirmButtonColor: "#3085d6",
     cancelButtonColor: "#d33",
     confirmButtonText: "Yes, delete it!",
-  }).then((result) => {
+  }).then(function (result) {
     if (result.isConfirmed) {
-      Swal.fire({
-        title: "Deleted!",
-        text: "Your file has been deleted.",
-        icon: "success",
-      });
+      deleteBookmark(index);
+      Swal.fire("Deleted!", "Your bookmark has been deleted.", "success");
     }
   });
 }
-//  *********************************************************************
 
-//^Function url Validation
+// Delete Bookmark
+function deleteBookmark(index) {
+  bookmarkList.splice(index, 1);
+  localStorage.setItem("bookmarkList", JSON.stringify(bookmarkList));
+  renderBookmarks();
+}
+
+// Clear Form
+function clearForm() {
+  siteNameInput.value = "";
+  siteUrlInput.value = "";
+
+  // hide error message if exists (your <p class="error"> is right after input)
+  siteUrlInput.nextElementSibling.classList.add("invisible");
+}
+
+// Live URL Validation (oninput="validateUrl()")
 function validateUrl() {
-  if (urlregex.test(siteUrlInput.value)) {
+  var url = siteUrlInput.value.trim();
+
+  // allow empty
+  if (!url) {
+    siteUrlInput.nextElementSibling.classList.add("invisible");
+    return;
+  }
+
+  // auto preview validation with https
+  if (!/^https?:\/\//i.test(url)) {
+    url = "https://" + url;
+  }
+
+  if (urlregex.test(url)) {
     siteUrlInput.nextElementSibling.classList.add("invisible");
   } else {
     siteUrlInput.nextElementSibling.classList.remove("invisible");

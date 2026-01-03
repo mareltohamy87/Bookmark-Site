@@ -77,32 +77,20 @@
                     </div>
 
                     <!-- website table -->
-                    <table class="bookmark-table mt-5 text-center w-100 rounded-2">
-                        <thead>
-                            <tr>
-                                <th class="text-capitalize">index</th>
-                                <th class="text-capitalize">Website Name</th>
-                                <th class="text-capitalize">Visit</th>
-                                <th class="text-capitalize">Delete</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tableContent">
-                            <tr>
-                                <td id="td">1</td>
-                                <td>Youtube</td>
-                                <td>
-                                    <button class="visit-btn btn btn-success px-4" type="button"
-                                        target="blank">Visit</button>
-                                    <img src="./imgs/icon-visitpng.png" class="visit-icon" alt="">
-                                </td>
-                                <td>
-                                    <button class="delete-btn btn btn-danger" type="button"
-                                        target="blank">Delete</button>
-                                    <img src="./imgs/delete-icon.png" class="delete-icon" alt="">
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
+                    <div class="tablecontainer">
+                        <table class="bookmark-table mt-5 text-center w-100 rounded-2">
+                            <thead>
+                                <tr>
+                                    <th class="text-capitalize">index</th>
+                                    <th class="text-capitalize">Website Name</th>
+                                    <th class="text-capitalize">Visit</th>
+                                    <th class="text-capitalize">Delete</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="tableContent"></tbody>
+                        </table>
+                    </div>
 
                     <img class="bookmark-img position-absolute" src="./imgs/bookwebsitepng.png" alt="">
                 </form>
@@ -110,10 +98,10 @@
         </section>
     </main>
 
-    
+
     <!-- sweat alert js -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    
+
     <!-- js main -->
     <script src="./js/index.js"></script>
 
