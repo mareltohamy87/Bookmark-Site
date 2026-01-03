@@ -1,0 +1,22 @@
+@media screen and (max-width:750px) {
+    .animated-bookmark h2 {
+        font-size: 16px;
+    }
+
+div.tablecontainer {
+ overflow-x: auto;
+        
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 200px;
+}
+
+table, th, td {
+   border: 1px solid #ddd;
+   padding: 8px;
+   text-align: left;
+}
+}
